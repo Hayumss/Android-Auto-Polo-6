@@ -1,0 +1,51 @@
+RQL - Android Auto sur le Virtual Cockpit (VW Polo AW, MIB2 Standard)
+=====================================================================
+
+IMPORTANT : je n'ai fait aucun test, je n'ai pas de telephone Android. C'est le meme RQL
+que la version CarPlay (qui marche), donc ca devrait fonctionner. Une question ou un souci ?
+Passe sur le Discord.
+
+Tout est dans ce paquet : la MIB STD2 Toolbox et RQL. Une seule carte SD.
+Pour les telephones Android (Android Auto). Pour un iPhone, prends la version CarPlay.
+
+Discord : https://discord.gg/gAr964KJsX
+  Une question ? Le mieux est de passer par le Discord.
+
+Il faut : une carte SD en FAT32 et VIDE (32 Go maximum), l'autoradio MIB2 Standard avec
+navigation (2 lecteurs SD), contact mis (moteur allume de preference).
+
+1. Preparer la carte
+   La carte doit etre en FAT32 et VIDE. Le plus simple est de la formater : clic droit sur
+   la carte dans l'Explorateur -> Formater -> Systeme de fichiers FAT32 -> Demarrer.
+   Attention, le formatage efface tout ce qu'il y a sur la carte.
+   Puis decompresse ce paquet a la RACINE de la carte (metainfo2.txt doit etre a la racine).
+
+2. Installer la toolbox (mise a jour)
+   - Mets la carte dans le lecteur SD1 de l'autoradio.
+   - Maintiens le bouton MENU environ 10 secondes : l'ecran Testmode s'ouvre.
+   - Software update -> carte SD -> "MIBStd2_Online_Approval", puis lance la mise a jour.
+   - Attends la fin : l'autoradio redemarre tout seul.
+
+3. Installer RQL
+   - Ouvre le Green Menu : maintiens MENU environ 10 secondes -> Testmode
+     -> Green Engineering Menu.
+   - MIB STD2 Toolbox -> Customization -> GreenMenu
+     -> "Copy custom Green Engineering Menu screens and scripts to unit".
+   - Ferme puis rouvre le Green Menu : MIB STD2 Toolbox -> Customization -> RQL_menu.
+   - "1. Verifier la compatibilite" : ne change rien. S'il dit PAS COMPATIBLE, n'installe pas.
+   - "2. Installer en essai", puis RQL_avance -> "Redemarrer l'autoradio".
+     Ce demarrage est un ESSAI : si quelque chose ne va pas, redemarre et tout revient
+     d'origine.
+   - Branche le telephone Android, lance Android Auto puis Google Maps ou Waze avec un
+     itineraire : la carte s'affiche sur le cockpit.
+   - Tout marche ? Attends 1 minute, puis "3. Mettre en definitif".
+
+Les options se cochent dans RQL_menu : reste appuye sur une option pour la cocher ou la
+decocher. Apres un demarrage, attends 1 minute avant de redemarrer encore.
+
+Installation refusee a cause de "dual navigation" ? Green Menu -> MIB STD2 Toolbox
+-> Customization -> Navigation -> "Disable dual navigation", redemarre l'autoradio, puis
+refais "2. Installer en essai".
+
+Un souci ? RQL_avance -> "Enregistrer un diagnostic ... sur la carte SD", puis envoie le
+fichier sur le Discord.
