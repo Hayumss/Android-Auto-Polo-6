@@ -34,6 +34,13 @@ Si le projet t'a aide et que tu veux le soutenir, tu peux faire un **don** (libr
 
 Pas sur de ta version ? Le bouton "1. Verifier la compatibilite" du menu RQL controle tout avant d'installer.
 
+## Videos de l'installation
+
+- [Etape 1](https://youtube.com/shorts/q8aKespAlyg)
+- [Etape 2](https://youtu.be/oHZrEU40D3k)
+- [Etape 3](https://youtu.be/bUIkfIEyZKI)
+- [Etape 4](https://youtube.com/shorts/qKgQxyIqov4)
+
 ## Ce que ca devrait faire avec Android Auto
 
 - La **carte Google Maps / Waze** du telephone sur le Virtual Cockpit
