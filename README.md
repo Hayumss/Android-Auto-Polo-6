@@ -7,6 +7,10 @@ Tu as un iPhone ? Prends plutot le depot CarPlay : **[Carplay-Polo-6](https://gi
 > la version CarPlay (qui marche), donc ca devrait fonctionner. Si tu as une question ou un souci,
 > passe sur le Discord.
 
+> **RQL 1.6 = version de test.** Elle passe tous les tests sur PC mais n'a pas encore roule dans
+> une voiture. Pour la version eprouvee, prends la **1.5** dans Releases. L'installation se fait en
+> essai : si quelque chose ne va pas, redemarre l'autoradio et tout revient d'origine.
+
 ## Gratuit, pour toute la communaute
 
 Ce projet est et restera **gratuit** : je ne veux pas le vendre, car je souhaite que toute la
@@ -50,7 +54,10 @@ Pas sur de ta version ? Le bouton "1. Verifier la compatibilite" du menu RQL con
   gauche (huiles, eau, couple, turbo, batterie), **resume du trajet** sur P, **mes records**,
   **zone rouge plus basse moteur froid**, **alerte boite chaude (DQ200)**, **turbo a refroidir**
 
-La pochette de la musique sur la carte est pour l'instant reservee a CarPlay.
+Nouveau en 1.6 : **mode sport** (puissance, chronos 0-100 et 100-200, G, temperatures), **courbe de
+puissance** a la fin d'un run et **profils en un clic** (Quotidien, Run, Minimal).
+
+La pochette de la musique sur la carte et l'accueil anime sont pour l'instant reserves a CarPlay.
 Tout se coche ou se decoche dans RQL_menu.
 
 ## Installation
