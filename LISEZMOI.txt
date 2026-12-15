@@ -1,29 +1,37 @@
-RQL - Android Auto sur le Virtual Cockpit (VW Polo AW, MIB2 Standard)
-=====================================================================
+RQL - CarPlay et Android Auto sur le Virtual Cockpit (VW Polo AW, MIB2 Standard)
+================================================================================
 
-IMPORTANT : je n'ai fait aucun test, je n'ai pas de telephone Android. C'est le meme RQL
-que la version CarPlay (qui marche), donc ca devrait fonctionner. Une question ou un souci ?
-Passe sur le Discord.
-
-Tout est dans ce paquet : la MIB STD2 Toolbox et RQL. Une seule carte SD.
-Pour les telephones Android (Android Auto). Pour un iPhone, prends la version CarPlay.
+Tout est dans ce paquet : la MIB STD2 Toolbox et RQL. Une seule carte SD, pour CarPlay et
+Android Auto : tu choisis au moment d'installer (CarPlay seulement, Android Auto seulement,
+ou les deux).
 
 Discord : https://discord.gg/gAr964KJsX
   Une question ? Le mieux est de passer par le Discord.
+  Je fais aussi des scripts personnalises (payants) pour CarPlay, Android Auto ou tout autre script :
+  demande sur le Discord.
 
-Il faut : une carte SD en FAT32 et VIDE (32 Go maximum), l'autoradio MIB2 Standard avec
-navigation (2 lecteurs SD), contact mis (moteur allume de preference).
+Videos de l'installation :
+  Etape 1 : https://youtube.com/shorts/q8aKespAlyg
+  Etape 2 : https://youtu.be/oHZrEU40D3k
+  Etape 3 : https://youtu.be/bUIkfIEyZKI
+  Etape 4 : https://youtube.com/shorts/qKgQxyIqov4
+
+Il faut : une carte SD en FAT32 et VIDE (32 Go maximum), l'autoradio MIB2 Standard avec navigation (2 lecteurs SD),
+contact mis (moteur allume de preference).
 
 1. Preparer la carte
-   La carte doit etre en FAT32 et VIDE. Le plus simple est de la formater : clic droit sur
-   la carte dans l'Explorateur -> Formater -> Systeme de fichiers FAT32 -> Demarrer.
-   Attention, le formatage efface tout ce qu'il y a sur la carte.
+   La carte doit etre en FAT32 et VIDE : il ne doit rien rester d'une ancienne version.
+   Le plus simple est de la formater : clic droit sur la carte dans l'Explorateur
+   -> Formater -> Systeme de fichiers FAT32 -> Demarrer.
+   Attention, le formatage efface tout ce qu'il y a sur la carte. Au-dela de 32 Go,
+   Windows ne propose pas FAT32 : prends une carte de 32 Go ou moins.
    Puis decompresse ce paquet a la RACINE de la carte (metainfo2.txt doit etre a la racine).
 
 2. Installer la toolbox (mise a jour)
    - Mets la carte dans le lecteur SD1 de l'autoradio.
-   - Maintiens le bouton MENU environ 10 secondes : l'ecran Testmode s'ouvre.
-   - Software update -> carte SD -> "MIBStd2_Online_Approval", puis lance la mise a jour.
+   - Maintiens le bouton MENU environ 10 secondes : l'ecran Testmode (mode service) s'ouvre.
+   - Software update (mise a jour du logiciel) -> carte SD -> "MIBStd2_Online_Approval",
+     puis lance la mise a jour.
    - Attends la fin : l'autoradio redemarre tout seul.
 
 3. Installer RQL
@@ -32,27 +40,76 @@ navigation (2 lecteurs SD), contact mis (moteur allume de preference).
    - MIB STD2 Toolbox -> Customization -> GreenMenu
      -> "Copy custom Green Engineering Menu screens and scripts to unit".
    - Ferme puis rouvre le Green Menu : MIB STD2 Toolbox -> Customization -> RQL_menu.
-   - "1. Verifier la compatibilite" : ne change rien. S'il dit PAS COMPATIBLE, n'installe pas.
-   - "2. Installer en essai", puis RQL_avance -> "Redemarrer l'autoradio".
-     Ce demarrage est un ESSAI : si quelque chose ne va pas, redemarre et tout revient
-     d'origine.
-   - Branche le telephone Android, lance Android Auto puis Google Maps ou Waze avec un
-     itineraire : la carte s'affiche sur le cockpit.
+   - "1. Verifier la compatibilite" : compare les fichiers de ton autoradio a ceux pour
+     lesquels RQL est fait. Ne change rien. S'il dit PAS COMPATIBLE, n'installe pas.
+   - "2. Installer en essai : pour quel telephone ?" : appuie sur UN des trois boutons :
+       "Installer pour CarPlay seulement (iPhone)"
+       "Installer pour Android Auto seulement"
+       "Installer pour les deux" (par exemple deux conducteurs, deux telephones)
+     Le telephone que tu ne choisis pas marche comme avant, avec le cockpit d'origine.
+   - "Redemarrer l'autoradio". Ce demarrage est un ESSAI : si quelque chose ne va pas,
+     redemarre et tout revient d'origine.
+   - Branche le telephone, lance ta navigation : la carte s'affiche sur le cockpit avec le
+     compte-tours et les infos moteur.
    - Tout marche ? Attends 1 minute, puis "3. Mettre en definitif".
+
+Changer de telephone plus tard : RQL_menu -> "Telephones : choix suivant", puis redemarre.
+Pas besoin de reinstaller.
+
+Android Auto n'a encore jamais ete essaye en vrai : dis-nous sur le Discord si ca marche.
+
+Nouveau dans la 1.7 (version de test, pas encore essayee en voiture) :
+  - Un seul paquet pour CarPlay et Android Auto, avec le choix a l'installation.
+  - La courbe de puissance reste jusqu'a ce que tu la fermes : une touche du volant, ou pied
+    a fond.
+  - Mode sport : voyant A FROID / PRETE / CHAUD (huile, boite, eau).
+  - Mode sport, sur P : bilan sport (chronos, derniere courbe, maxi, temperatures).
+  - Mode sport place plus haut sur le cockpit, nouvel accueil CarPlay.
+
+Nouveau dans la 1.6.3 (version de test, pas encore essayee en voiture) :
+  - Bouton "MISE A JOUR depuis la carte SD" en haut de RQL_menu : plus besoin de "Copy custom".
+
+Nouveau dans la 1.6.2 (version de test, pas encore essayee en voiture) :
+  - Trajet en bas du cockpit pendant un guidage CarPlay : km restants, heure d'arrivee,
+    temps restant.
+  - Fleches de direction a droite, qui glissent par-dessus la musique avant un virage
+    (vers 300 m en ville, 1 km sur voie rapide) : fleche, distance, rue.
+  - Les deux se decochent dans RQL_menu si tu n'en veux pas.
 
 Nouveau dans la 1.6 (version de test, pas encore essayee en voiture) :
   - Mode sport : puissance, chronos 0-100 et 100-200, G, temperatures.
   - Courbe de puissance a la fin d'un run, en mode sport.
   - Profils en un clic : Quotidien, Run, Minimal.
+  - Accueil anime quand CarPlay demarre. Il ne rejoue pas si le telephone revient en
+    moins de 10 minutes. A decocher dans RQL_menu si tu n'en veux pas.
   - Les options sont prises en compte tout de suite, sans redemarrer (sauf carte, fluidite,
-    zoom, image : au prochain branchement du telephone).
+    zoom, image et accueil : au prochain branchement du telephone).
 
 Les options se cochent dans RQL_menu : reste appuye sur une option pour la cocher ou la
-decocher. Apres un demarrage, attends 1 minute avant de redemarrer encore.
+decocher. Apres un demarrage, attends 1 minute avant de
+redemarrer encore.
 
-Installation refusee a cause de "dual navigation" ? Green Menu -> MIB STD2 Toolbox
--> Customization -> Navigation -> "Disable dual navigation", redemarre l'autoradio, puis
-refais "2. Installer en essai".
+Mettre a jour RQL (a partir de la 1.6.3) :
+  - Telecharge le nouveau RQL-carte-SD, formate la carte en FAT32 (elle doit etre VIDE),
+    puis decompresse le paquet a la RACINE.
+  - Contact mis, carte dans SD1 : Green Menu -> RQL_menu -> "MISE A JOUR depuis la carte SD".
+    La carte et l'autoradio sont controles avant de toucher a quoi que ce soit. Tes options,
+    tes records et ton choix de telephone sont gardes.
+  - "Redemarrer l'autoradio" (juste en dessous), branche le telephone, verifie que tout marche.
+  - Attends 1 minute, puis "3. Mettre en definitif". C'est fini.
+  - Si seul le menu changeait, il te le dit : pas besoin de redemarrer.
 
-Un souci ? RQL_avance -> "Enregistrer un diagnostic ... sur la carte SD", puis envoie le
-fichier sur le Discord.
+Tu viens d'une version plus ancienne que la 1.6.3 ? Une derniere fois :
+  - Green Menu -> MIB STD2 Toolbox -> Customization -> GreenMenu
+    -> "Copy custom Green Engineering Menu screens and scripts to unit".
+  - Ferme et rouvre le Green Menu -> RQL_menu -> "MISE A JOUR depuis la carte SD", puis
+    comme au-dessus.
+
+Desinstaller : RQL_menu -> RQL_avance -> TOUT DESINSTALLER, puis redemarrer.
+Puis, pour enlever la toolbox : MIB STD2 Toolbox -> Update_and_Uninstall -> Uninstall Toolbox.
+
+Licence de la MIB STD2 Toolbox : dossier "licences".
+
+Le cockpit RQL est une version modifiee de mst2-cluster-nav, d'Anton Perk
+(https://github.com/perkthefox/mst2-cluster-nav), licence CC BY-NC-SA 4.0
+(https://creativecommons.org/licenses/by-nc-sa/4.0/deed.fr) : meme licence ici, pas de vente.

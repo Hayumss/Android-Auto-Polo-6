@@ -1,12 +1,43 @@
 screen RQL_menu Customization
 
 script
+    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_mise_a_jour.sh"
+    label   "MISE A JOUR depuis la carte SD (menu et cockpit, options gardees)"
+
+script
+    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/util_reboot.sh"
+    label   "Redemarrer l'autoradio"
+
+keyValue
+    value   String sys 0x00000000 0
+    label   ""
+    poll    0
+
+script
     value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_compatibilite.sh"
     label   "1. Verifier la compatibilite (ne change rien)"
 
+keyValue
+    value   String sys 0x00000000 0
+    label   "2. Installer en essai : pour quel telephone ?"
+    poll    0
+
 script
-    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_tout_installer.sh"
-    label   "2. Installer en essai (un seul demarrage), puis redemarrer"
+    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_installer_carplay.sh"
+    label   "2. Installer pour CarPlay seulement (iPhone)"
+
+script
+    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_installer_android.sh"
+    label   "2. Installer pour Android Auto seulement"
+
+script
+    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_installer_deux.sh"
+    label   "2. Installer pour les deux (CarPlay et Android Auto)"
+
+keyValue
+    value   String sys 0x00000000 0
+    label   "Ensuite : redemarre, branche le telephone, puis :"
+    poll    0
 
 script
     value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_activer.sh"
@@ -49,6 +80,10 @@ keyValue
     poll    0
 
 script
+    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_opt_telephones.sh"
+    label   "Telephones : choix suivant (CarPlay, Android Auto, les deux)"
+
+script
     value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_opt_comptetours.sh"
     label   "Compte-tours en haut du cockpit"
 
@@ -59,6 +94,14 @@ script
 script
     value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_opt_musique.sh"
     label   "Musique a droite (pochette, titre, artiste)"
+
+script
+    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_opt_trajet.sh"
+    label   "Trajet en bas (km, arrivee, temps restant, avec CarPlay)"
+
+script
+    value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_opt_fleches.sh"
+    label   "Fleches de direction a droite, par-dessus la musique (CarPlay)"
 
 script
     value   sys 1 0x0100 "/tsd/etc/persistence/esd/scripts/rql_opt_sport.sh"
